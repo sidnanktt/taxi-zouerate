@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تاكسي ازويرات</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#f2f4f7;color:#111}
+header{background:#111;color:#fff;padding:18px;text-align:center;position:sticky;top:0}
+header h1{font-size:24px} header h1 span{color:#FFD400}
+.hero{background:#FFD400;padding:26px 16px;text-align:center}
+.hero h2{font-size:22px}.hero p{margin-top:8px}
+.container{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:14px}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.price-box{background:#111;color:#FFD400;padding:14px;border-radius:12px;text-align:center;font-size:20px;font-weight:bold;margin-top:14px}
+.btn{background:#111;color:#FFD400;border:none;padding:16px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:14px}
+.btn2{background:#25D366;color:#fff}
+.info{text-align:center;color:#666;margin-top:12px;line-height:1.9}
+</style>
+</head>
+<body>
+<header><h1>🚕 تاكسي <span>ازويرات</span></h1><p>توصيل سريع - داخل المدينة</p></header>
+<div class="hero"><h2>تاكسي يصلك أينما كنت في ازويرات</h2><p>مشوار قريب: <b>500 أوقية</b> | أطراف المدينة: <b>1000 أوقية</b></p></div>
+<div class="container">
+<div class="card">
+<h3>🚕 اطلب تاكسي الآن</h3>
+<label>الاسم الكامل</label><input id="name" placeholder="مثال: أحمد ولد محمد" required>
+<label>رقم الهاتف</label><input id="phone" type="tel" placeholder="مثال: 36 23 25 25" required>
+<label>📍 من أين؟</label>
+<input id="from" list="areas" placeholder="اكتب الحي...">
+<label>📍 إلى أين؟</label>
+<input id="to" list="areas" placeholder="اكتب الحي...">
+<datalist id="areas">
+<option value="الحي الإداري"><option value="الحيط"><option value="بكّر"><option value="زانكله"><option value="ديميز"><option value="النيمروات"><option value="600"><option value="كوريا"><option value="المطار"><option value="SNIM"><option value="كلب الغين"><option value="حي المستشفى">
+</datalist>
+<label>نوع المشوار</label>
+<select id="type" onchange="calc()">
+<option value="500">مشوار قريب - 500 أوقية</option>
+<option value="1000">أطراف المدينة - 1000 أوقية</option>
+</select>
+<div class="price-box" id="priceBox">💰 السعر: 500 أوقية</div>
+<button class="btn" onclick="sendOrder()">اطلب تاكسي الآن 🚕</button>
+</div>
+<div class="info">📞 للاستفسار: 36 23 25 25<br><a href="driver.html">دخول السائقين</a> | <a href="admin.html">الإدارة</a></div>
+</div>
+<script>
+const SCRIPT_URL='ضع_هنا_رابط_Apps_Script_الجديد_لتاكسي';
+const WHATSAPP='22236232525';
+function calc(){document.getElementById('priceBox').innerText='💰 السعر: '+document.getElementById('type').value+' أوقية';}
+async function sendOrder(){
+let name=document.getElementById('name').value,phone=document.getElementById('phone').value,from=document.getElementById('from').value,to=document.getElementById('to').value,type=document.getElementById('type').value,price=type;
+if(!name||!phone||!from||!to){alert('أكمل كل البيانات');return;}
+try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,from,to,type,price,status:'جديد'})});}catch(e){}
+alert('تم إرسال طلبك ✅ سيصلك سائق قريباً');
+let msg=`طلب تاكسي جديد - تاكسي ازويرات:%0A%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aمن: ${from}%0Aإلى: ${to}%0Aالسعر: ${price} أوقية`;
+window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank');
+}
+calc();
+</script>
+</body>
+</html>

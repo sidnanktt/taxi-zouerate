@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>السائقين - تاكسي ازويرات</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}body{background:#f2f4f7;padding:16px}.container{max-width:600px;margin:auto}h1{text-align:center;margin-bottom:14px}.card{background:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.07)}button{background:#111;color:#FFD400;border:none;padding:12px 16px;border-radius:10px;cursor:pointer;width:100%;margin-top:8px}.order{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9}</style>
+</head><body><div class="container"><h1>🚕 سائقين تاكسي ازويرات</h1>
+<div class="card"><label>اسمك كسائق</label><br><br><input id="driverName" placeholder="مثال: محمد - سيارة بيضاء" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><br><br><button onclick="loadOrders()">🔄 تحديث الطلبات الجديدة</button><div id="orders">اضغط تحديث...</div></div></div>
+<script>
+const SCRIPT_URL='ضع_هنا_نفس_الرابط';
+async function loadOrders(){
+let d=document.getElementById('driverName').value; if(!d){alert('اكتب اسمك أولاً');return;}
+document.getElementById('orders').innerHTML='جاري التحميل...';
+try{let r=await fetch(SCRIPT_URL);let o=await r.json();o=o.reverse().filter(x=>x.status=='جديد');
+let h=o.length?'':'<p>لا توجد طلبات جديدة.</p>';
+o.forEach(x=>{h+=`<div class="order"><b>👤 ${x.name}</b> - ${x.phone}<br>📍 من: ${x.from} → إلى: ${x.to}<br>💰 ${x.price} أوقية<br><a target="_blank" href="https://wa.me/222${String(x.phone).replace(/\s/g,'')}">اتصل بالزبون</a><br><button onclick="alert('تم قبول الطلب، اتصل بالزبون الآن')">قبول الطلب ✅</button></div>`});
+document.getElementById('orders').innerHTML=h;}catch(e){document.getElementById('orders').innerHTML='خطأ، حاول مرة أخرى';}
+}
+</script></body></html>
