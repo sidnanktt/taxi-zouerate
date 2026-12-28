@@ -4,7 +4,7 @@
 </head><body><div class="container"><h1>🚕 سائقين تاكسي ازويرات</h1>
 <div class="card"><label>اسمك كسائق</label><br><br><input id="driverName" placeholder="مثال: محمد - سيارة بيضاء" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><br><br><button onclick="loadOrders()">🔄 تحديث الطلبات الجديدة</button><div id="orders">اضغط تحديث...</div></div></div>
 <script>
-const SCRIPT_URL='ضع_هنا_نفس_الرابط';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwtq3bkaQRhZk6aUdqc8urjKAQ4NydG6l5kmnUriCIinchhSeehf8-RRVJK5WO3xdbu/exec';
 async function loadOrders(){
 let d=document.getElementById('driverName').value; if(!d){alert('اكتب اسمك أولاً');return;}
 document.getElementById('orders').innerHTML='جاري التحميل...';
